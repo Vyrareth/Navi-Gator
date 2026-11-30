@@ -1,9 +1,9 @@
-# Requirements Document — Navi-Gator
+# Requirements Document: Navi-Gator
 
 > **How to use this draft:** Paste into `02 - Requirements.docx`, keeping the template's
 > section numbering and the three requirement tables (User / Solution / Compliance).
 > Columns **RCR** (Requirements Criticality Rating), **RC** (Requirements Classification),
-> and **RRR** (Requirements Risk Rating) come from the Requirements Risk Assessment — fill
+> and **RRR** (Requirements Risk Rating) come from the Requirements Risk Assessment; fill
 > per your course's process (suggested starter values are in brackets; confirm with the
 > professor). **[BRACKETS]** = team decision. Under each section, put your name on the
 > *Section completed by* line for the individually-graded portion. Delete this quote block
@@ -47,7 +47,7 @@ Routing, and the HTML/CSS Front End.
 Requirement identifiers are unique. The **Scope** column holds the release in which a
 requirement was implemented (or "Out of Scope"). RCR/RC/RRR are populated for testable
 requirements per the Requirements Risk Assessment. *(Suggested starter risk values are
-shown in brackets — confirm against your course's rating scale.)*
+shown in brackets; confirm against your course's rating scale.)*
 
 ### 3.1 User Requirements
 
@@ -67,7 +67,7 @@ shown in brackets — confirm against your course's rating scale.)*
 |---|---|---|---|---|---|
 | SR-1 | The system shall determine latitude/longitude via `geocoder` (IP) and `geopy`/Nominatim (address). | R1 | [High] | [Functional] | [Med] |
 | SR-2 | The system shall generate one or more candidate paths between origin and destination. | R1 | [High] | [Functional] | [High] |
-| SR-3 | The system shall acquire aerial/satellite imagery along candidate paths from [NJGIN imagery **or** MapBox tiles — decision pending]. | R1 | [High] | [Functional] | [High] |
+| SR-3 | The system shall acquire aerial/satellite imagery along candidate paths from [NJGIN imagery **or** MapBox tiles, decision pending]. | R1 | [High] | [Functional] | [High] |
 | SR-4 | The system shall capture road-segment images at regular intervals along each candidate path. | R1 | [High] | [Functional] | [High] |
 | SR-5 | The system shall classify each road segment's condition using a CNN model. | R1 | [High] | [Functional] | [High] |
 | SR-6 | The system shall convert each classification into an edge weight in a routing graph. | R1 | [High] | [Functional] | [High] |
@@ -113,9 +113,9 @@ will observe those usage terms and licenses.
 
 | Identifier | Title |
 |---|---|
-| REF-1 | NJGIN Open Data Imagery — https://njgin.nj.gov/njgin/edata/imagery/ |
-| REF-2 | FHWA HPMS — https://www.fhwa.dot.gov/policyinformation/hpms.cfm |
-| REF-3 | MapBox — https://www.mapbox.com |
+| REF-1 | NJGIN Open Data Imagery: https://njgin.nj.gov/njgin/edata/imagery/ |
+| REF-2 | FHWA HPMS: https://www.fhwa.dot.gov/policyinformation/hpms.cfm |
+| REF-3 | MapBox: https://www.mapbox.com |
 
 *Section completed by: ______________*
 
@@ -129,7 +129,7 @@ will observe those usage terms and licenses.
 
 ---
 
-## Non-functional requirements to consider (from the template's appendix — optional)
+## Non-functional requirements to consider (from the template's appendix, optional)
 
 The template's appendix lists non-functional categories. The ones most relevant to
 Navi-Gator, if you want to add a few:
@@ -141,7 +141,7 @@ Navi-Gator, if you want to add a few:
 - **Reliability:** the app degrades gracefully when location cannot be determined (falls
   back to manual address entry).
 - **Licensing/Data:** NJGIN and HPMS are public data; MapBox free tier is 700,000
-  tiles/month — observe the terms.
+  tiles/month; observe the terms.
 
 ## Assignment checklist (delete before submitting)
 

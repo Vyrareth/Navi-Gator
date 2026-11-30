@@ -6,7 +6,7 @@ DATE ISSUED:         9/22/2026
 DATE COMPLETED:      9/28/2026
 
 ----------------------------------------------------------------------
-DEFINITION OF DONE FOR SPRINT 0 — General Checklist
+DEFINITION OF DONE FOR SPRINT 0: General Checklist
 ----------------------------------------------------------------------
 | Activity                      | Description                                                                                          | Yes / No |
 |-------------------------------|------------------------------------------------------------------------------------------------------|----------|
@@ -27,7 +27,7 @@ DEFINITION OF DONE FOR SPRINT 0 — General Checklist
 | Peer Verification             | Another team member has verified the criteria above are met and signed off on completion.            | Yes      |
 
 Note: Sprint 0 delivers foundational documents, repository/environment setup, research,
-and a location prototype — no production feature code yet, so code/test criteria are
+and a location prototype; no production feature code yet, so code/test criteria are
 marked NA. They become active in Sprint 1.
 
 ----------------------------------------------------------------------
@@ -80,13 +80,13 @@ Relevant Changelog
 Note: Copy-paste from the changelog document; chronological order, more detail than the
 chart and summary above.
 
-- 9/22/2026 — DoD Sprint 0 template created (Vy/Don).
-- 9/22/2026 — Project Proposal drafted and submitted (Vy).
-- 9/2x/2026 — PID completed and verified by Don (Vy).
-- 9/2x/2026 — GitHub repo created and scaffolded backend/frontend/docs (Vy/Don).
-- 9/2x/2026 — Location prototype (basicTwoLocMap.py) working with IP + address entry (Don).
-- 9/28/2026 — Sprint 0 Product Backlog completed (Vy).
-- 9/28/2026 — Definition of Done (Sprint 0) completed for verification (Vy/Don).
+- 9/22/2026: DoD Sprint 0 template created (Vy/Don).
+- 9/22/2026: Project Proposal drafted and submitted (Vy).
+- 9/2x/2026: PID completed and verified by Don (Vy).
+- 9/2x/2026: GitHub repo created and scaffolded backend/frontend/docs (Vy/Don).
+- 9/2x/2026: Location prototype (basicTwoLocMap.py) working with IP + address entry (Don).
+- 9/28/2026: Sprint 0 Product Backlog completed (Vy).
+- 9/28/2026: Definition of Done (Sprint 0) completed for verification (Vy/Don).
 
 ======================================================
 Signoff

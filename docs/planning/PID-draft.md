@@ -1,8 +1,8 @@
-# Project Initiation Document (PID) — Navi-Gator
+# Project Initiation Document (PID): Navi-Gator
 
 > **How to use this draft:** Paste into `01 - PID.docx`, keeping the template's section
 > numbering. Text in **[BRACKETS]** is a team decision to fill or confirm. Under each
-> section there is a *Section completed by:* line — put your name there for the
+> section there is a *Section completed by:* line; put your name there for the
 > individually-graded portion. Delete these three quote lines before submitting.
 >
 > **Document version:** 1.0 &nbsp;|&nbsp; **Version date:** [DATE] &nbsp;|&nbsp; **Approvals:** None required
@@ -53,15 +53,15 @@ Routing, and the HTML/CSS Front End, all orchestrated by `Main_file.py`.
 distance. Navi-Gator automates this by classifying road segments from aerial imagery and
 biasing route selection away from poor-quality roads.
 
-**High-level architecture:** `Main_file.py` orchestrates the subsystems — Location
+**High-level architecture:** `Main_file.py` orchestrates the subsystems: Location
 Determination (`geocoder`, `geopy`/Nominatim), Imagery Access ([NJGIN imagery **or**
-MapBox tiles — decision pending]), Screenshot/Segment Capture, CNN Classification (ML),
+MapBox tiles, decision pending]), Screenshot/Segment Capture, CNN Classification (ML),
 Mapping Graph & Weights, Shortest-Path Routing, and the HTML/CSS Front End. Routes are
 rendered to an HTML file and opened in the browser.
 
 **Dependencies:** Python and libraries (`folium`, `geocoder`, `geopy`); an imagery source;
-FHWA HPMS GeoPackage road data; an ML framework [TensorFlow/Keras or PyTorch — TBD]; a
-graph/routing library [e.g., NetworkX — TBD].
+FHWA HPMS GeoPackage road data; an ML framework [TensorFlow/Keras or PyTorch, TBD]; a
+graph/routing library [e.g., NetworkX, TBD].
 
 *Section completed by: ______________*
 
@@ -143,7 +143,7 @@ GitHub repository under `docs/`.
 
 Verification evidence will be collected during the verification effort and stored in the
 GitHub repository (`docs/`) and presented at the project demonstration. *[Currently
-pending — populate as verification is performed.]*
+pending; populate as verification is performed.]*
 
 *Section completed by: ______________*
 
@@ -161,9 +161,9 @@ pending — populate as verification is performed.]*
 
 | Term or Acronym | Definition |
 |---|---|
-| CNN | Convolutional Neural Network — ML model used to classify road-segment images |
-| HPMS | Highway Performance Monitoring System (FHWA) — source of road network data |
-| NJGIN | New Jersey Geographic Information Network — source of statewide aerial imagery |
+| CNN | Convolutional Neural Network: ML model used to classify road-segment images |
+| HPMS | Highway Performance Monitoring System (FHWA): source of road network data |
+| NJGIN | New Jersey Geographic Information Network: source of statewide aerial imagery |
 | Geocoding | Converting an address into latitude/longitude coordinates |
 | Edge weight | A cost assigned to a graph edge (road segment) used in shortest-path routing |
 | Shortest path | The minimum-cost route between two nodes in a weighted graph |
@@ -176,9 +176,9 @@ pending — populate as verification is performed.]*
 
 | Identifier | Title |
 |---|---|
-| REF-1 | NJGIN Open Data Imagery — https://njgin.nj.gov/njgin/edata/imagery/ |
-| REF-2 | FHWA Highway Performance Monitoring System — https://www.fhwa.dot.gov/policyinformation/hpms.cfm |
-| REF-3 | MapBox (satellite tiles) — https://www.mapbox.com |
+| REF-1 | NJGIN Open Data Imagery: https://njgin.nj.gov/njgin/edata/imagery/ |
+| REF-2 | FHWA Highway Performance Monitoring System: https://www.fhwa.dot.gov/policyinformation/hpms.cfm |
+| REF-3 | MapBox (satellite tiles): https://www.mapbox.com |
 | REF-4 | Folium / GeoPy documentation |
 
 *Section completed by: ______________*
@@ -197,11 +197,11 @@ pending — populate as verification is performed.]*
 
 | SDLC Element | Justification / Comments (Document Name & Location) | Business Unit | IT Technical |
 |---|---|---|---|
-| Plan (PID) | Create — this document (`01 - PID.docx`) | — | C |
-| Requirements | Create — `02 - Requirements.docx` | C | C |
-| Design/Installation Information | Create — `03 - Design.docx` | — | C |
-| Verification Evidence | Create — GitHub `docs/` | — | C |
-| Acceptance Statement | Create/Approve — `11 - Acceptance Statement.docx` | A | C, A |
+| Plan (PID) | Create: this document (`01 - PID.docx`) | - | C |
+| Requirements | Create: `02 - Requirements.docx` | C | C |
+| Design/Installation Information | Create: `03 - Design.docx` | - | C |
+| Verification Evidence | Create: GitHub `docs/` | - | C |
+| Acceptance Statement | Create/Approve: `11 - Acceptance Statement.docx` | A | C, A |
 
 *C = Create, A = Approve*
 
@@ -211,5 +211,5 @@ pending — populate as verification is performed.]*
 
 - [ ] Roles & responsibilities with names included (Section 11)
 - [ ] Each contributor's name added to the sections they completed
-- [ ] **Trello project created and invitations sent** — paste board link: [TRELLO LINK]
+- [ ] **Trello project created and invitations sent** (paste board link: [TRELLO LINK])
 - [ ] Version date filled in; blue instructional text removed from the .docx

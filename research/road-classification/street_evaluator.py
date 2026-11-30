@@ -71,7 +71,7 @@ def main():
         rows.append((f, seg_index(f), texture, level, g))
 
     # ---- per-segment table ----
-    print(f"\nStreet evaluation — {args.street or os.path.basename(os.path.abspath(args.folder))}")
+    print(f"\nStreet evaluation: {args.street or os.path.basename(os.path.abspath(args.folder))}")
     print(f"{'segment':>8}  {'texture':>8}  {'LEVEL':>5}  condition")
     print("-" * 44)
     for f, idx, texture, level, _ in rows:

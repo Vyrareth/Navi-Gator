@@ -45,7 +45,7 @@ Exists to answer the question the person came with, honestly. Every route stays 
 | Stop waiting | Progress view closes and Compare routes returns as it was; the request is abandoned | Immediate |
 | Rating completes | Scores and labels appear on the cards; the recommended route is selected and its line emphasized | 200 ms fade |
 | Plan another trip | Panel returns to Ready, routes and markers are removed, map returns to the county view | 300 ms |
-| Reduced-motion preference | All transitions above happen without animation | — |
+| Reduced-motion preference | All transitions above happen without animation | None |
 
 ## Open Questions
 - What score gap counts as a tie between routes: 0.2, or something else?

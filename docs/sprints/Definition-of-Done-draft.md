@@ -1,4 +1,4 @@
-# Definition of Done — Navi-Gator
+# Definition of Done: Navi-Gator
 
 > **How to use this draft:** Paste into the `Definition-of-Done-Template.xlsx` (sheet
 > "User Story"). This is the team's shared agreement for when any user story / work item is
@@ -17,7 +17,7 @@ verified.
 | 1 | Code Complete | Yes | All coding tasks for the story are implemented and functionally complete; committed to the feature branch on GitHub. | |
 | 2 | Unit Tests Passed | Yes | Unit tests are written for new logic (e.g., geocoding, weight calculation, path search) and pass without failures. | |
 | 3 | Functional Requirements Met | Yes | The item meets its acceptance criteria and the matching requirement in the Requirements Document. | |
-| 4 | Design and Architecture | Yes | Code follows the agreed structure — subsystems called by `Main_file.py`, consistent module boundaries. | |
+| 4 | Design and Architecture | Yes | Code follows the agreed structure: subsystems called by `Main_file.py`, consistent module boundaries. | |
 | 5 | Code Review Completed | Yes | At least one other team member reviewed the code (GitHub PR) for quality, readability, and standards. | |
 | 6 | Documentation Updated | Yes | Code comments, README, and relevant `docs/` files are updated and accurate. | |
 | 7 | Integration Tests Passed | Yes | The item works with adjacent subsystems (e.g., classification output feeds graph weights; route renders to HTML). | |

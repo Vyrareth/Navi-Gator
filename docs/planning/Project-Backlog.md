@@ -1,5 +1,5 @@
 ======================================================================
-NAVI-GATOR — PROJECT BACKLOG (ALL SPRINTS)
+NAVI-GATOR: PROJECT BACKLOG (ALL SPRINTS)
 ======================================================================
 VERSION NO.:     0.0.1
 DATE ISSUED:     9/28/2026
@@ -9,7 +9,7 @@ PRODUCT OWNER:   Vyrareth (Vy)
 How this backlog is organized
 ----------------------------------------------------------------------
 The project is broken into WEEKLY SPRINTS. This document is the master
-Project Backlog — every task from Week 0 to the final week — grouped by
+Project Backlog: every task from Week 0 to the final week, grouped by
 sprint. Each sprint also has its own detailed sprint backlog (e.g. the
 Sprint 0 Backlog). Items are built in dependency order: you cannot
 classify roads before capturing images, cannot capture before pulling
@@ -19,11 +19,11 @@ Epics:  E1 Location · E2 Imagery · E3 Capture · E4 Classification (CNN)
         E5 Graph & Routing · E6 Front End · E7 Project Management / Docs
 
 Status: DONE | IN PROGRESS | TODO
-NOTE: Sprint count and dates below are a proposed roadmap — adjust to
+NOTE: Sprint count and dates below are a proposed roadmap; adjust to
 your actual course end date. Confirm the number of weeks with the team.
 
 ======================================================================
-SPRINT 0 — Week 0 — FOUNDATION / SETUP
+SPRINT 0 (Week 0): FOUNDATION / SETUP
 Goal: paperwork, repo, research, and a first location prototype.
 ======================================================================
 | ID    | Item                                   | Epic | Priority | Status      |
@@ -44,7 +44,7 @@ Goal: paperwork, repo, research, and a first location prototype.
 | S0-18 | Frontend routing prototype (Geoapify+Leaflet)| E6| P1     | DONE        |
 
 ======================================================================
-SPRINT 1 — Week 1 — REQUIREMENTS, DESIGN & LOCATION
+SPRINT 1 (Week 1): REQUIREMENTS, DESIGN & LOCATION
 Goal: lock requirements/design; harden location; baseline map render.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -57,7 +57,7 @@ Goal: lock requirements/design; harden location; baseline map render.
 | S1-6  | requirements.txt + repo README finalized      | E7   | P2       | TODO   |
 
 ======================================================================
-SPRINT 2 — Week 2 — IMAGERY ACCESS & ROUTE GRAPH
+SPRINT 2 (Week 2): IMAGERY ACCESS & ROUTE GRAPH
 Goal: pull imagery along a path; build the road graph from HPMS.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -68,7 +68,7 @@ Goal: pull imagery along a path; build the road graph from HPMS.
 | S2-4  | Overlay a candidate path on the imagery        | E2   | P2       | TODO   |
 
 ======================================================================
-SPRINT 3 — Week 3 — SEGMENT CAPTURE
+SPRINT 3 (Week 3): SEGMENT CAPTURE
 Goal: capture road-segment images at regular intervals along a path.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -78,7 +78,7 @@ Goal: capture road-segment images at regular intervals along a path.
 | S3-3  | Store/organize captured images (cache)         | E3   | P2       | TODO   |
 
 ======================================================================
-SPRINT 4 — Week 4 — CNN CLASSIFICATION (BUILD & TRAIN)
+SPRINT 4 (Week 4): CNN CLASSIFICATION (BUILD & TRAIN)
 Goal: gather/label data and train the road-condition model.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -88,7 +88,7 @@ Goal: gather/label data and train the road-condition model.
 | S4-3  | Train initial model + record accuracy         | E4   | P1       | TODO   |
 
 ======================================================================
-SPRINT 5 — Week 5 — CLASSIFICATION → WEIGHTS → ROUTING
+SPRINT 5 (Week 5): CLASSIFICATION → WEIGHTS → ROUTING
 Goal: turn condition into edge weights and compute the smart route.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -99,7 +99,7 @@ Goal: turn condition into edge weights and compute the smart route.
 | S5-4  | Shortest-path (Dijkstra/A*) on weighted graph | E5   | P1       | TODO   |
 
 ======================================================================
-SPRINT 6 — Week 6 — FRONT END DISPLAY
+SPRINT 6 (Week 6): FRONT END DISPLAY
 Goal: show the route, road conditions, and directions.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -110,7 +110,7 @@ Goal: show the route, road conditions, and directions.
 | S6-4  | Route preference (fastest vs smoothest)       | E6   | P3       | TODO   |
 
 ======================================================================
-SPRINT 7 — Week 7 — INTEGRATION & TESTING
+SPRINT 7 (Week 7): INTEGRATION & TESTING
 Goal: end-to-end condition-aware routing, tested.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |
@@ -121,7 +121,7 @@ Goal: end-to-end condition-aware routing, tested.
 | S7-4  | Bug fixes / stabilization                     | E7   | P1       | TODO   |
 
 ======================================================================
-SPRINT 8 — Week 8 — POLISH, ACCEPTANCE & FINAL DEMO
+SPRINT 8 (Week 8): POLISH, ACCEPTANCE & FINAL DEMO
 Goal: finalize, get acceptance, present.
 ======================================================================
 | ID    | Item                                          | Epic | Priority | Status |

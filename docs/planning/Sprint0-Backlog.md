@@ -1,5 +1,5 @@
 ======================================================================
-NAVI-GATOR — SPRINT 0 BACKLOG
+NAVI-GATOR: SPRINT 0 BACKLOG
 ======================================================================
 VERSION NO.:     0.0.1
 DATE ISSUED:     9/28/2026
@@ -11,10 +11,10 @@ Purpose
 ----------------------------------------------------------------------
 Sprint 0 is the foundation sprint: project paperwork, repository and
 environment setup, data-source research, and a first location prototype.
-No production feature code is expected this sprint — the goal is to be
+No production feature code is expected this sprint; the goal is to be
 ready to build in Sprint 1. Items are prioritized P1 (highest) to P3.
 
-Legend — Status: DONE | IN PROGRESS | TODO
+Legend: Status is DONE | IN PROGRESS | TODO
          Priority: P1 (must finish this sprint) … P3 (nice to have)
 
 ----------------------------------------------------------------------
@@ -36,7 +36,7 @@ Acceptance criteria:
   submitted and approved by professor.
 - S0-2: PID follows course template; scope, roles, deliverables filled; N/A sections justified.
 - S0-3: DoD document completed and signed off by Scrum Master (Don).
-- S0-4: This backlog — all Sprint 0 items captured, prioritized, with owners and status.
+- S0-4: This backlog: all Sprint 0 items captured, prioritized, with owners and status.
 - S0-5: Trello board exists with To Do / In Progress / Review / Done lists; all 5 members invited.
 - S0-6: Product Owner, Scrum Master(s), and Developers named and agreed.
 - S0-7: Directory tree, data-flow diagram, and data model documented (architecture.md).
@@ -69,7 +69,7 @@ C. Research / Spikes (time-boxed investigations)
 | S0-16 | CNN classification approach & framework| Team     | P2       | 3      | TODO        |
 
 Acceptance criteria:
-- S0-13: Documented finding — IP geolocation resolves RU network to New Brunswick/Piscataway;
+- S0-13: Documented finding: IP geolocation resolves RU network to New Brunswick/Piscataway;
   manual address entry works; Windows-only internal GPS is a possible fallback.
 - S0-14: Recommendation written comparing NJGIN (free, offline, ~2020) vs MapBox
   (live tiles, 700k/month free); decision recorded.
@@ -106,7 +106,7 @@ Sprint 0 Summary
 ----------------------------------------------------------------------
 Notes for the team (confirm before finalizing)
 ----------------------------------------------------------------------
-- Assignees on research/setup items are suggestions — Vy to confirm with the team.
+- Assignees on research/setup items are suggestions; Vy to confirm with the team.
 - Story points are rough (1 = trivial, 8 = large); adjust in sprint planning.
 - Item S0-8 (Requirements) is due Oct 4, listed here for visibility; may formally
   belong to Sprint 1 depending on your sprint boundaries.

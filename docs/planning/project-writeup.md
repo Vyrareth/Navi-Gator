@@ -1,4 +1,4 @@
-# Navi-Gator — Project Proposal (One Page)
+# Navi-Gator: Project Proposal (One Page)
 
 **Course:** Software Engineering &nbsp;|&nbsp; **Deliverable:** One-page project proposal (one submission per team)
 **Status:** *Pending professor approval*
@@ -16,7 +16,7 @@ image, and that classification is converted into an **edge weight** in a routing
 The application then recomputes the optimal shortest path from these condition-aware
 weights and renders the final route and turn-by-turn directions to a web front end.
 
-## Team Members — Agile Roles & Responsibilities
+## Team Members: Agile Roles & Responsibilities
 
 | Member | Agile Role | Responsibilities |
 |---|---|---|
@@ -30,21 +30,21 @@ weights and renders the final route and turn-by-turn directions to a web front e
 
 ## Planned Language of Choice
 
-- **Python** — core application, orchestration, mapping, and ML. The current prototype
+- **Python**: core application, orchestration, mapping, and ML. The current prototype
   uses `geocoder`, `folium`, and `geopy` (Nominatim).
-- **HTML / CSS** — web front end for route display and directions (maps render to HTML
+- **HTML / CSS**: web front end for route display and directions (maps render to HTML
   and open in the browser).
 
 ## Planned Infrastructure / Platform
 
 - **Imagery source (primary candidate): NJGIN Open Data statewide imagery**
-  (njgin.nj.gov) — free, downloadable aerial imagery by square area, usable offline; can
+  (njgin.nj.gov): free, downloadable aerial imagery by square area, usable offline; can
   double as the road "screenshot" source by navigating the imagery. *Caveat: currency is
   ~2020.*
 - **Imagery source (alternative): MapBox** satellite tiles via Folium (free tier:
   700,000 tiles/month) for live rendering. *Decision pending: NJGIN (free, offline,
   older) vs. MapBox (live, quota-limited).*
-- **Road network data: FHWA HPMS GeoPackage (2024)** — national/state road segments and
+- **Road network data: FHWA HPMS GeoPackage (2024)**: national/state road segments and
   attributes, extracted with the FHWA HPMS Geospatial Data Extractor; provides the graph
   edges the system weights.
 - **Location:** `geocoder` (IP-based) and `geopy`/Nominatim (address-based) geocoding.
@@ -57,7 +57,7 @@ weights and renders the final route and turn-by-turn directions to a web front e
 
 ## Other Details (Progress, Methodology, Risks)
 
-- **Methodology:** Agile / Scrum — sprints, product backlog, user stories, shared
+- **Methodology:** Agile / Scrum: sprints, product backlog, user stories, shared
   Definition of Done, Trello board.
 - **Prototype progress:** a working map now renders in the browser and shows the user's
   location. The user can choose **IP-based location** or **manual address entry**.
