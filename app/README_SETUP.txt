@@ -33,7 +33,6 @@ FOLDER LAYOUT (keep these names - the code looks them up by name)
     requirements-app.txt                <- Flask, geopy
     requirements-r2.txt                 <- boto3
     requirements-road-classifier.txt    <- tensorflow, numpy, pillow
-    future_versions/                    <- faster location-based rating, not used by default
   Created on your machine and never committed: .venv/, .venv-classifier/, r2_keys.sh,
   Route_storage.json (saved trip details).
 

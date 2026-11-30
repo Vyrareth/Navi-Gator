@@ -9,8 +9,6 @@ you're never blindsided.
 
 *Rutgers University, Software Engineering (Fall 2026). Built by 5 CS students.*
 
-![Rated routes: an honest verdict, a score for every route, and a road-by-road breakdown](docs/images/rated-routes.jpg)
-
 ## What it does
 
 - **Plan a trip** between any two places in Camden County: pick one of 40 saved places, or type an address
@@ -94,7 +92,7 @@ prototypes/   Early experiments, kept for the record
 ## Future work
 
 More sectors and neighboring counties · a retrained CNN with road isolation · faster rating by matching roads by
-location and caching ratings (prototype in `app/future_versions/`) · a hosted version · a phone layout.
+location and caching ratings · a hosted version · a phone layout.
 
 ## Team
 
