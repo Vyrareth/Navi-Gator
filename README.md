@@ -9,20 +9,11 @@ you're never blindsided.
 
 *Rutgers University, Software Engineering (Fall 2026). Built by 5 CS students.*
 
-## What it does
+![Navi-Gator rating three routes from Audubon to Cherry Hill Mall: route cards with time and distance, rating progress, and the routes drawn on the map](docs/images/Web_interface.png)
 
-- **Plan a trip** between any two places in Camden County: pick one of 40 saved places, or type an address
-  (with suggestions as you type).
-- **Compare up to three routes**, each named by its main road, with time and distance, drawn side by side on the map.
-- **Rate road conditions:** downloads the road photos along every route and rates each stretch from
-  **1 (do not travel) to 5 (excellent)** with the CNN.
-- **An honest recommendation:** when routes score within 0.2 of each other, Navi-Gator says they're about the same
-  and recommends the fastest, instead of sending you the long way for a difference that is noise.
-- **Road by road:** the selected route's roads in driving order, each with its rating; hover one to find it on the map.
-- **Coverage you can see:** the part of the county with road photos is shaded on the map.
-- **Recent trips:** replan a rated trip in one click.
+## Architecture
 
-## How it works
+How a trip goes from two places to a rated, recommended route:
 
 ```
  From / To (saved place or address, limited to the Camden County area)
@@ -46,6 +37,19 @@ you're never blindsided.
 The road photos come from NJGIN aerial imagery: the county is split into a grid of map sectors, the roads in each
 sector are found and sampled at regular intervals, and each sample is saved as an image and uploaded to R2
 (`backend/naviGator_db/`). The CNN was trained on labeled road images (`backend/CNN/`).
+
+## What it does
+
+- **Plan a trip** between any two places in Camden County: pick one of 40 saved places, or type an address
+  (with suggestions as you type).
+- **Compare up to three routes**, each named by its main road, with time and distance, drawn side by side on the map.
+- **Rate road conditions:** downloads the road photos along every route and rates each stretch from
+  **1 (do not travel) to 5 (excellent)** with the CNN.
+- **An honest recommendation:** when routes score within 0.2 of each other, Navi-Gator says they're about the same
+  and recommends the fastest, instead of sending you the long way for a difference that is noise.
+- **Road by road:** the selected route's roads in driving order, each with its rating; hover one to find it on the map.
+- **Coverage you can see:** the part of the county with road photos is shaded on the map.
+- **Recent trips:** replan a rated trip in one click.
 
 ## Quick start
 
