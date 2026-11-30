@@ -1,10 +1,11 @@
-"""Build dist/Navi-Gator.zip: the download for people who just want to run the app.
+"""Build Navi-Gator.zip (top of the repo): the download for people who just want to run the app.
 
     python3 make_release.py
 
 The zip holds one folder, Navi-Gator/, with run.py, HOW TO RUN.txt and everything else the app
 needs. Only files committed to git under app/ go in, so private and local files (r2_keys.sh,
-.venv, saved trips) can never be included. Commit your app/ changes first.
+.venv, saved trips) can never be included. Commit your app/ changes first, then commit the new
+Navi-Gator.zip so the download matches the code.
 """
 import subprocess
 import sys
@@ -12,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "dist" / "Navi-Gator.zip"
+OUT = ROOT / "Navi-Gator.zip"
 TOP = "Navi-Gator"
 SKIP = {"README_SETUP.txt"}                           # developer notes; HOW TO RUN.txt is the user guide
 NEVER = {"r2_keys.sh", ".env", "Route_storage.json"}  # private or per-user; refuse if ever tracked
@@ -34,7 +35,6 @@ def main() -> None:
     if missing := REQUIRED - names:
         sys.exit(f"Missing from app/: {sorted(missing)}")
 
-    OUT.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
         for rel in sorted(files):
             if rel.as_posix() not in SKIP:

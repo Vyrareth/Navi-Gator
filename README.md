@@ -49,9 +49,8 @@ sector are found and sampled at regular intervals, and each sample is saved as a
 
 ## Quick start
 
-**Just want to try it?** Download **Navi-Gator.zip** from the
-[latest release](https://github.com/Vyrareth/Navi-Gator/releases/latest), unzip it, and follow
-`HOW TO RUN.txt` inside. It walks through installing Python, starting the app, and stopping it, on Mac and Windows.
+**Just want to try it?** Download **[Navi-Gator.zip](Navi-Gator.zip?raw=true)** (top of this repo), unzip it,
+and follow `HOW TO RUN.txt` inside. It walks through installing Python, starting the app, and stopping it, on Mac and Windows.
 
 **From the repo:** needs **Python 3.12**
 ([3.12.10](https://www.python.org/downloads/release/python-31210/), the last 3.12 with an installer).
@@ -84,7 +83,7 @@ backend/      Data pipeline: sector processing, road finding, auto-screenshots, 
 research/     Road-condition rating research (rubric, features, notebook)
 docs/         Project documents (planning, sprints, design) and screenshots
 prototypes/   Early experiments, kept for the record
-make_release.py  Builds dist/Navi-Gator.zip (the download) from app/
+Navi-Gator.zip   The download: the app, run.py and HOW TO RUN.txt (rebuild with make_release.py)
 ```
 
 ## Current limitations
