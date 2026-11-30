@@ -1,85 +1,108 @@
-# Product: Navi-Gator, a map GPS web-based application. 
-Software Engineering class project. 
+# Navi-Gator
 
-Navi-Gator is a web-based map/GPS application that computes driving routes based not only on distance, but on real road and terrain conditions. 
+**A Camden County, NJ trip planner that rates the road condition along every route, not just its distance and time.**
 
-__What makes our navigation app unique?__ Unlike mainstream navigation tools like Google Maps or Waze, which optimize purely for time and distance and will happily route you down a pothole-ridden, beat-up road without warning, Navi-Gator treats road quality as a first-class factor in how it routes you, and shows you which roads are rough, so you're never blindsided.
+Mainstream navigation apps optimize for time and distance, and will happily send you down a pothole-ridden road
+without warning. Navi-Gator finds up to three routes for a trip, rates the roads along each one from aerial
+road photos with a convolutional neural network (CNN), and recommends a route, showing which roads are rough so
+you're never blindsided.
 
-__How does it works?__ It works by determining the user's location, generating candidate paths between an origin and destination, and overlaying those paths on satellite/aerial imagery, capturing images of the road at regular intervals, and then a convolutional neural network (CNN) classifies each road segment from its image, and that classification is converted into an edge weight in a routing graph. The application recomputes the optimal shortest path from these condition-aware weights and renders the final route, road conditions, and turn-by-turn directions to a web front end, giving drivers a route that avoids bad roads.
-_Built by 5 highly motivated CS Students._
+*Rutgers University, Software Engineering (Fall 2026). Built by 5 CS students.*
 
-# Project Architecture 
+![Rated routes: an honest verdict, a score for every route, and a road-by-road breakdown](docs/images/rated-routes.jpg)
+
+## What it does
+
+- **Plan a trip** between any two places in Camden County: pick one of 40 saved places, or type an address
+  (with suggestions as you type).
+- **Compare up to three routes**, each named by its main road, with time and distance, drawn side by side on the map.
+- **Rate road conditions:** downloads the road photos along every route and rates each stretch from
+  **1 (do not travel) to 5 (excellent)** with the CNN.
+- **An honest recommendation:** when routes score within 0.2 of each other, Navi-Gator says they're about the same
+  and recommends the fastest, instead of sending you the long way for a difference that is noise.
+- **Road by road:** the selected route's roads in driving order, each with its rating; hover one to find it on the map.
+- **Coverage you can see:** the part of the county with road photos is shaded on the map.
+- **Recent trips:** replan a rated trip in one click.
+
+## How it works
+
 ```
-navi-gator/
-├── backend/            # Python, orchestration, ML, and routing
-│   ├── requirements.txt
-│   └── app/
-│       ├── main_file.py     
-│       ├── location/      # geocoder (IP) + geopy (your address)  
-│       ├── imagery/         
-│       ├── capture/         
-│       ├── classification/  # CNN road-condition model (train + predict)
-│       └── routing/         # HPMS graph, edge weights, shortest path
-├── frontend/           # Route map, directions, condition overlay (HTML/CSS)
-│   └── src/
-├── data/               
-├── docs/               # PID, Requirements, Design, DoD, architecture
-├── .env.example        
-├── .gitignore
-└── README.md
-```
-```
-EXTERNAL DATA SOURCES
-   ┌────────────┐  ┌────────────┐  ┌────────────┐  ┌────────────┐
-   │ User loc.  │  │   NJGIN    │  │   MapBox   │  │ FHWA HPMS  │
-   │ (IP / addr)│  │  imagery   │  │   tiles    │  │ road data  │
-   └─────┬──────┘  └─────┬──────┘  └─────┬──────┘  └─────┬──────┘
-         └───────────────┴───────────────┴───────────────┘
-                                 │
-                        ┌────────▼─────────┐
-                        │   main_file.py    │  ← orchestrator
-                        │                  │    location → candidate paths
-                        │  geocoder/geopy  │    → imagery → capture →
-                        │                  │    classify → weight → route
-                        └────────┬─────────┘
-                                 │ candidate paths + captured segment images
-                                 ▼
-                        ┌──────────────────┐
-                        │  CNN Classifier   │  ← ML (TensorFlow/PyTorch)
-                        │                  │    image → condition class
-                        │  road-condition  │    (good … bad) + confidence
-                        │  inference       │
-                        └────────┬─────────┘
-                                 │ condition class per segment
-                                 ▼
-                        ┌──────────────────┐
-                        │  Routing Graph    │  ← NetworkX
-                        │                  │    HPMS segments = edges
-                        │  weight = length │    weight adjusted by
-                        │  × condition     │    condition factor
-                        └────────┬─────────┘
-                                 │ lowest-cost condition-aware path
-                                 ▼
-                        ┌──────────────────┐
-                        │  Shortest Path    │  ← Dijkstra / A*
-                        │                  │    origin → destination
-                        └────────┬─────────┘
-                                 │ route + directions + conditions
-                                 ▼
-                        ┌──────────────────┐
-                        │  Web Front End    │  ← HTML/CSS + Folium
-                        │                  │    route map, color-coded
-                        │  Folium/Leaflet  │    road conditions, directions
-                        └──────────────────┘
+ From / To (saved place or address, limited to the Camden County area)
+        │
+        ▼
+ OSRM routing service ──► up to 3 candidate routes (alternatives + detour routes)
+        │
+        ▼
+ Sector database (SQLite, 164 map sectors) ──► which sectors, roads and road photos each route uses
+        │
+        ▼
+ Cloudflare R2 ──► download those road photos
+        │
+        ▼
+ CNN (TensorFlow/Keras) ──► 1–5 rating per road stretch ──► average per route
+        │
+        ▼
+ Recommendation (tie margin 0.2) ──► map, route cards, road-by-road strip
 ```
 
+The road photos come from NJGIN aerial imagery: the county is split into a grid of map sectors, the roads in each
+sector are found and sampled at regular intervals, and each sample is saved as an image and uploaded to R2
+(`backend/naviGator_db/`). The CNN was trained on labeled road images (`backend/CNN/`).
 
-## Roles: 
+## Quick start
 
-Product Owner: Vyrareth
+Needs **Python 3.12** ([python.org](https://www.python.org/downloads/)). From the `app/` folder:
 
-Scrum Master: Edgar/Don
+```bash
+python3 run.py          # Mac
+py run.py               # Windows
+```
 
-Developers: Cristofer, Nitin, Vyrareth, Edgar, Don
+The first run installs everything into a local `.venv`, then opens the app in your browser
+(on the first free port from 5000). Press **Ctrl+C** to stop.
 
-(Note: Some responsibilities are shared between people, each person will be wearing two "hats" meaning the PO, Scrum masters  will have to contribute to the development of the program due to the lack of team members. 
+To use **Rate road conditions**, set up the CNN environment once and add R2 keys:
+
+```bash
+python3 run.py --setup-cnn          # Windows: py run.py --setup-cnn
+```
+
+then paste the team's Cloudflare R2 keys into `app/r2_keys.sh` (created on first run, ignored by git).
+Without keys, everything except rating works. More detail: [`app/README_SETUP.txt`](app/README_SETUP.txt).
+
+## Repository layout
+
+```
+app/          The application: run.py, navigator_app.py (Flask), route_rating.py (sectors → R2 → CNN),
+              road_classifier.py + road_cnn.keras (the CNN), templates/, static/, the databases
+backend/      Data pipeline: sector processing, road finding, auto-screenshots, R2 upload, CNN training
+research/     Road-condition rating research (rubric, features, notebook)
+docs/         Project documents (planning, sprints, design) and screenshots
+prototypes/   Early experiments, kept for the record
+```
+
+## Current limitations
+
+- **Coverage:** road photos exist for 164 of the county's 299 map sectors (about half, mostly the north and west).
+  Roads elsewhere show "No photos yet".
+- **CNN accuracy:** the model rates most roads 3–4, so routes are often close; accuracy improvements are planned
+  (Version 2.0, after road isolation).
+- **Rating speed:** rating a trip takes a few minutes, because every candidate route's photos are downloaded and rated.
+- **Online services:** routing (OSRM), address lookup (Nominatim, Photon), map tiles (OpenStreetMap) and photos
+  (Cloudflare R2) all need an internet connection.
+
+## Future work
+
+More sectors and neighboring counties · a retrained CNN with road isolation · faster rating by matching roads by
+location and caching ratings (prototype in `app/future_versions/`) · a hosted version · a phone layout.
+
+## Team
+
+| Role | Name |
+|---|---|
+| Product Owner | Vyrareth Kuch |
+| Scrum Masters | Edgar (front end), Don Frenzel (back end) |
+| Developers | Vyrareth Kuch, Don Frenzel, Edgar, Nitin Charles, Cristofer |
+
+**Built with:** Python, Flask, SQLite, Leaflet + OpenStreetMap, OSRM, geopy/Nominatim, Photon, Cloudflare R2 (boto3),
+TensorFlow/Keras.

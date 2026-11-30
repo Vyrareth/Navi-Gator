@@ -1,0 +1,25 @@
+# --- Secrets: never commit ---
+r2_keys.sh
+.env
+*.env
+
+# --- Local Python environments (run.py creates these) ---
+.venv/
+.venv-classifier/
+venv/
+__pycache__/
+*.pyc
+
+# --- Generated at runtime ---
+Route_storage.json
+image_cache/
+r2_segments/
+.ipynb_checkpoints/
+
+# --- Editor / OS / tool files ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.claude/
+.impeccable/
