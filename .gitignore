@@ -23,3 +23,6 @@ Thumbs.db
 .idea/
 .claude/
 .impeccable/
+
+# Release zip (make_release.py)
+dist/

@@ -3,7 +3,8 @@ Navi-Gator - setup
 
 QUICK START (one command)  <- use this; the manual steps below are the fallback
 --------------------------------------------------------------------
-Needs Python 3.12 (python.org). From this app/ folder:
+Needs Python 3.12: https://www.python.org/downloads/release/python-31210/ (3.12.10 is the last
+3.12 with an installer). Step-by-step guide for non-programmers: HOW TO RUN.txt. From this app/ folder:
 
   Mac:      python3 run.py
   Windows:  py run.py
