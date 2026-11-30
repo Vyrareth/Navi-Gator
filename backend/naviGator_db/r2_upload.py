@@ -4,10 +4,10 @@ import boto3
 from botocore.config import Config
 
 # ==================== CONFIGURATION ====================
-# Replace these with your actual Cloudflare R2 credentials
-ACCOUNT_ID = "7e641eadc881f6ff1bed3efd05a3fc2f"
-ACCESS_KEY_ID = "10fdd6f3feac4c796d1b92bd77e74a0d"
-SECRET_ACCESS_KEY = "bbecb725abfa15407bbf175e48af86f5775bc2b7fca3718e6963f9138a91a44c"
+# R2 credentials come from environment variables (see app/r2_keys.sh); never paste keys into this file
+ACCOUNT_ID = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "7e641eadc881f6ff1bed3efd05a3fc2f")  # account id is not secret
+ACCESS_KEY_ID = os.environ["CLOUDFLARE_R2_ACCESS_KEY_ID"]  # set in your terminal or r2_keys.sh; never commit keys
+SECRET_ACCESS_KEY = os.environ["CLOUDFLARE_R2_SECRET_ACCESS_KEY"]
 BUCKET_NAME = "camden-county-street-images"
 
 # Path to your folder containing PNGs (use "." if the script is in the same folder)
