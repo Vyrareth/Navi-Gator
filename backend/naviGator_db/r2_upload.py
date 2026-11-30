@@ -5,9 +5,9 @@ from botocore.config import Config
 
 # ==================== CONFIGURATION ====================
 # Replace these with your actual Cloudflare R2 credentials
-ACCOUNT_ID = "7e641eadc881f6ff1bed3efd05a3fc2f"
-ACCESS_KEY_ID = "10fdd6f3feac4c796d1b92bd77e74a0d"
-SECRET_ACCESS_KEY = "bbecb725abfa15407bbf175e48af86f5775bc2b7fca3718e6963f9138a91a44c"
+ACCOUNT_ID = ""
+ACCESS_KEY_ID = ""
+SECRET_ACCESS_KEY = ""
 BUCKET_NAME = "camden-county-street-images"
 
 # Path to your folder containing PNGs (use "." if the script is in the same folder)
