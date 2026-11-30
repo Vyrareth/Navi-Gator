@@ -60,4 +60,3 @@ Windows (PowerShell), from app\:
 
 Then open http://127.0.0.1:5000 (Mac: 5001 if you set PORT=5001; AirPlay Receiver uses 5000).
 The CNN environment MUST be Python 3.12 (TensorFlow has no build for newer versions).
-Keys belong in the terminal or r2_keys.sh only - never paste them into source files.
