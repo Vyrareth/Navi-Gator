@@ -28,7 +28,7 @@ How a trip goes from two places to a rated, recommended route:
  Cloudflare R2 ──► download those road photos
         │
         ▼
- CNN (TensorFlow/Keras) ──► 1–5 rating per road stretch ──► average per route
+ CNN (TensorFlow/Keras) ──► 1-5 rating per road stretch ──► average per route
         │
         ▼
  Recommendation (tie margin 0.2) ──► map, route cards, road-by-road strip
@@ -37,6 +37,58 @@ How a trip goes from two places to a rated, recommended route:
 The road photos come from NJGIN aerial imagery: the county is split into a grid of map sectors, the roads in each
 sector are found and sampled at regular intervals, and each sample is saved as an image and uploaded to R2
 (`backend/naviGator_db/`). The CNN was trained on labeled road images (`backend/CNN/`).
+
+## Project hierarchy
+
+How the pieces of the project fit together. The Product Owner's paperwork guides the build, `navigator_app.py`
+runs the app and calls each subsystem, and the data pipeline in `backend/` produces the road photos and the CNN
+the app relies on.
+
+```mermaid
+flowchart TD
+    subgraph PO["Paperwork (Product Owner)"]
+        PID["PID / Definition of Done"]
+        REQ["Requirements"]
+        BACK["Product backlog / sprint retrospectives"]
+    end
+
+    RUN["run.py<br/>(one-command start)"]
+    MAIN["navigator_app.py<br/>(Flask app, orchestrator)"]
+    FE["Front end<br/>templates/index.html<br/>(Leaflet + OpenStreetMap)"]
+
+    subgraph SUB["Core subsystems"]
+        LOC["Address lookup<br/>(Nominatim, Photon)"]
+        ROUTE["Routing<br/>(OSRM, up to 3 routes)"]
+        RATE["route_rating.py<br/>(route to sectors, roads, photos)"]
+        DB["SQLite databases<br/>(164 sectors, saved places, trips)"]
+        R2["Road photos<br/>(Cloudflare R2)"]
+        CNN["road_classifier.py<br/>(CNN rating, 1 to 5)"]
+    end
+
+    subgraph PIPE["Data pipeline (backend/)"]
+        SECT["Sector processing"]
+        ROADS["Road finding"]
+        SHOT["Auto-screenshots<br/>(NJGIN aerial imagery)"]
+        UP["R2 upload"]
+        TRAIN["CNN training"]
+    end
+
+    PO -. guides .-> MAIN
+    RUN --> MAIN
+    MAIN --> FE
+    MAIN --> LOC
+    MAIN --> ROUTE
+    MAIN --> RATE
+    RATE --> DB
+    RATE --> R2
+    RATE --> CNN
+    SECT --> DB
+    SECT --> ROADS --> SHOT --> UP --> R2
+    TRAIN --> CNN
+```
+
+The team's original hand-drawn hierarchy from Sprint 0 (the first plan, before the design changed) is in
+[`docs/project-hierarchy.md`](docs/project-hierarchy.md).
 
 ## What it does
 
@@ -94,7 +146,7 @@ Navi-Gator.zip   The download: the app, run.py and HOW TO RUN.txt (rebuild with 
 
 - **Coverage:** road photos exist for 164 of the county's 299 map sectors (about half, mostly the north and west).
   Roads elsewhere show "No photos yet".
-- **CNN accuracy:** the model rates most roads 3–4, so routes are often close; accuracy improvements are planned
+- **CNN accuracy:** the model rates most roads 3-4, so routes are often close; accuracy improvements are planned
   (Version 2.0, after road isolation).
 - **Rating speed:** rating a trip takes a few minutes, because every candidate route's photos are downloaded and rated.
 - **Online services:** routing (OSRM), address lookup (Nominatim, Photon), map tiles (OpenStreetMap) and photos

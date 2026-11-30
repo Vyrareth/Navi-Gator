@@ -1,5 +1,6 @@
-# Navi-Gator — Project Hierarchy
+# Navi-Gator: Project Hierarchy (Sprint 0 plan)
 
+This is the original plan from Sprint 0; the built app differs (see the main README).
 A digitized version of the hand-drawn project hierarchy for the Navi-Gator map GPS
 web-based application. The diagrams below render automatically on GitHub.
 
@@ -18,7 +19,7 @@ build.
 
 ```mermaid
 flowchart TD
-    subgraph PO["Paperwork — Product Owner Artifacts"]
+    subgraph PO["Paperwork: Product Owner Artifacts"]
         PID["PIDs / Definition of Done"]
         REQ["Requirements Doc"]
         BACK["Product Backlog"]
@@ -86,7 +87,7 @@ flowchart LR
 
 ## 3. Notes & Constraints
 
-- **Map tile source:** MapBox — **700,000 free tiles per month**. This is a real
+- **Map tile source:** MapBox, **700,000 free tiles per month**. This is a real
   budget constraint worth tracking (screenshotting at regular intervals along many
   candidate paths consumes tiles quickly).
 - **Orchestrator:** `Main_file.py` coordinates location, satellite access,
