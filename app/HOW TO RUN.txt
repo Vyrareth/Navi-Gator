@@ -1,0 +1,107 @@
+NAVI-GATOR: HOW TO RUN IT
+=========================
+
+Navi-Gator plans a trip in Camden County, NJ, shows up to three routes on a map, and rates
+the road condition along each one. It runs on your own computer and opens in your web browser.
+
+You need: a Mac or Windows computer, an internet connection, and about 10 minutes the first time.
+
+
+STEP 1. INSTALL PYTHON 3.12 (one time)
+--------------------------------------
+Go to https://www.python.org/downloads/release/python-31210/ and scroll down to "Files":
+
+  Mac:     download "macOS 64-bit universal2 installer".
+  Windows: download "Windows installer (64-bit)".
+
+(3.12.10 is the last Python 3.12 that comes with an installer. Use it even if newer
+versions are listed.)
+
+  Windows: run the installer. On the FIRST screen, tick "Add python.exe to PATH",
+           then click "Install Now".
+  Mac:     open the downloaded file and click through the installer.
+
+Already have Python? Planning trips works with Python 3.10 or newer. Only road rating
+needs exactly 3.12.
+
+
+STEP 2. UNZIP THE FOLDER
+------------------------
+  Mac:     double-click Navi-Gator.zip. A "Navi-Gator" folder appears next to it.
+  Windows: right-click Navi-Gator.zip, choose "Extract All...", then "Extract".
+           (Don't run it from inside the zip without extracting; it won't work.)
+
+
+STEP 3. OPEN A TERMINAL IN THE FOLDER
+-------------------------------------
+  Mac:     1. Press Cmd + Space, type Terminal, press Return.
+           2. Type cd and a space (don't press Return yet).
+           3. Drag the Navi-Gator folder from Finder into the Terminal window.
+           4. Press Return.
+
+  Windows: 1. Open the Navi-Gator folder in File Explorer.
+           2. Click the address bar at the top, type cmd, press Enter.
+              A black Command Prompt window opens, already in the right folder.
+
+
+STEP 4. START NAVI-GATOR
+------------------------
+Type this and press Return (Mac) or Enter (Windows):
+
+  Mac:     python3 run.py
+  Windows: py run.py
+
+The first time, it downloads what it needs (1 to 2 minutes). Then the app opens in your
+browser by itself. If it doesn't, copy the address it prints (like http://127.0.0.1:5000)
+into your browser.
+
+Keep the terminal window open while you use the app.
+
+
+STEP 5. STOP IT
+---------------
+Click the terminal window and press Ctrl + C. To use it again later, repeat Steps 3 and 4.
+It starts in a few seconds after the first time.
+
+
+WHAT WORKS RIGHT AWAY
+---------------------
+  - Plan a trip: pick a saved place or type an address (suggestions appear as you type)
+  - Compare up to three routes with time and distance, drawn on the map
+  - See which part of the county has road photos ("Show rated area" on the map)
+  - Replan a recent trip in one click
+
+ROAD RATING NEEDS ACCESS KEYS
+-----------------------------
+"Rate road conditions" downloads road photos from the team's private cloud storage, so it
+needs access keys that are not shared publicly. Without them, everything above still works
+and Rate shows a message asking for the keys.
+
+If the team gave you keys:
+  1. Set up the road-rating model once (a large download, several hundred MB):
+       Mac:     python3 run.py --setup-cnn
+       Windows: py run.py --setup-cnn
+  2. Stop the app (Ctrl + C). In the Navi-Gator folder, open r2_keys.sh with a text editor
+     (TextEdit on Mac, Notepad on Windows). It was created the first time you ran the app.
+  3. Paste each key between its quotes, then save the file.
+  4. Start the app again (Step 4). Rating a trip takes a few minutes.
+Keep r2_keys.sh private: don't upload it or send it to anyone.
+
+
+Troubleshooting:
+
+Mac asks to install "command line developer tools"
+    Click Cancel and install Python from python.org instead (Step 1).
+
+"can't open file ... run.py"
+    The terminal isn't in the Navi-Gator folder. Repeat Step 3.
+
+The page opens but there's no map or no routes
+    Check your internet connection. Maps, routes and address lookup use free online services.
+
+A road shows "No photos yet"
+    Road photos cover about half of Camden County so far, mostly the north and west.
+
+To start on a specific port:  python3 run.py --port 5050   (Windows: py run.py --port 5050)
+
+Source code and project details: https://github.com/Vyrareth/Navi-Gator
