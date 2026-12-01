@@ -88,11 +88,7 @@ If the team gave you keys:
 Keep r2_keys.sh private: don't upload it or send it to anyone.
 
 
-IF SOMETHING GOES WRONG
------------------------
-"python3: command not found" / "'py' is not recognized"
-    Python isn't installed, or (Windows) "Add python.exe to PATH" wasn't ticked.
-    Run the Python installer again (Step 1).
+Troubleshooting:
 
 Mac asks to install "command line developer tools"
     Click Cancel and install Python from python.org instead (Step 1).
