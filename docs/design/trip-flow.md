@@ -1,4 +1,4 @@
-# Navi-Gator trip flow
+# Navi-Gator trip flow (Made with Intent /journey skill)
 
 ## Problem Statement
 A driver in Camden County wants to get from one place to another on roads in good condition, and to know what that costs in time. The flow starts when they open the page and ends when they have chosen a route, with its road condition and travel time, and the trip is recorded. Today's page hides the road-condition rating behind a button called "Save route", buries the routes below raw JSON, removes the alternatives once rating finishes and presents the pick with more certainty than the ratings support (evaluation-navigator-trip-planner.md, Critical and Major findings).
