@@ -1,4 +1,4 @@
-# Navi-Gator trip planner page (Plan Trip and Save Route)
+# Navi-Gator trip planner page (Plan Trip and Save Route) - Made with Intent, /evaluate Skill
 
 ## Anti-Pattern Verdict
 Minor Issues: the route the CNN "selects" is presented with more certainty than the ratings behind it support.
