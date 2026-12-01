@@ -130,7 +130,7 @@ components:
     height: "8px"
 ---
 
-# Design System: Navi-Gator
+# Design System: Navi-Gator, Made with Impeccable. 
 
 ## Overview
 
